@@ -1,5 +1,7 @@
 # lead-delivery-audit
 
+[![Node CI](https://github.com/DanielAPayne/lead-delivery-audit/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/DanielAPayne/lead-delivery-audit/actions/workflows/test.yml)
+
 Matching totals can hide lost leads. If 100 forms were submitted on Meta and HubSpot shows 100 new rows, three leads may still be missing while three others were written twice.
 
 `lda` traces each paid lead through three stages by its submission ID: the ad form (source), the automation such as n8n or Zapier (router), and the CRM. For each lead that did not arrive exactly once, it reports the last stage that recorded it. It runs locally on exported files. Nothing is uploaded, and contact details are discarded when the files are read.
@@ -63,6 +65,16 @@ The CRM side is the hard part. A HubSpot contact is not a receipt: one contact c
 - `exceptions`: totals agree at 100, but 3 are missing (one lost before the router, two after it) and 3 are repeated.
 - `healthy`: every ID arrives once.
 - `incomplete`: 3 CRM rows have no ID, so 3 submissions stay unresolved.
+
+## Engineering decision · How to tell a loss from a gap in the export
+
+In the synthetic exceptions case, counting rows gives a perfect match. Grouping by submission ID exposes three missing submissions and three repeats. Checking the router receipt then separates one loss before routing from two downstream.
+
+**Decision.** Use the submission ID across all stages. Matching on contact details would conflate separate submissions by the same person and require retaining more personal data.
+
+**Counterexample.** Remove the IDs from three CRM rows. The audit now reports three unresolved submissions. Calling all three lost would turn an export defect into an unsupported claim. The tests cover both cases. The last observed stage narrows the investigation but cannot identify the underlying cause by itself.
+
+**[Verified CI run at 0510a27](https://github.com/DanielAPayne/lead-delivery-audit/actions/runs/50913607098/job/157164312284)** · 26 tests passed on Node 22 with no skips. The workflow also checked the generated browser page.
 
 ## Status
 
