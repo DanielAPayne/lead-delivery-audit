@@ -14,12 +14,6 @@ Matching totals can hide lost leads. If 100 forms were submitted on Meta and Hub
 npx github:DanielAPayne/lead-delivery-audit example exceptions
 ```
 
-### Want help interpreting the results?
-
-The local audit stays free. I’m considering a **$49 USD one-time review** of the aggregate results for one form, one routing path, one destination and one completed reporting window. You would get a written interpretation, the limits of the evidence and the next three checks in priority order. No live access, repairs or recovery guarantees.
-
-If you would consider paying $49, [open a public issue](https://github.com/DanielAPayne/lead-delivery-audit/issues/new?title=Review%20interest&body=I%20would%20consider%20this%20at%20%2449.) titled **Review interest** with only “I would consider this at $49.” Your username and response will be public. Do not include files, links, business details, IDs or contact information. This is an interest check only. No order or payment is being accepted.
-
 ## What it reports
 
 | Finding | Meaning | Next check |
